@@ -1,4 +1,4 @@
 This repo contains a couple of opinions. I'm more or less testing out these opinions in this project to see how they work in development.
 
 1. The API service functions in here return errors and don't expect other modules to catch and respond to them. This is because throwing errors represent an immediate non-local transfer of control. In a sense, it functions similar to a `goto` statement. Instead, I'm opting to return an `error` property as part of the response. 
-2. Interfaces are created as a part of the service layer to be used by the repository layer. This is meant to reverse the direction of dependency; this makes the repository layer depend on the service layer, not the other way around. This keeps the service layer "pluggable" and at the policy level instead of the detail level.
+2. Interfaces are created as a part of the service layer to be used by the repository layer. This is meant to reverse the direction of dependency; this makes the repository layer depend on the service layer, not the other way around. This keeps the service layer "pluggable" and at a "higher" level than the controller/resolver and repository layer.
